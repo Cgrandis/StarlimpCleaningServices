@@ -26,7 +26,7 @@ const faqs: FAQItem[] = [
   {
     question: "How fast can you send a cleaning team?",
     answer:
-      "We’re one of the fastest cleaning companies nationwide. In most cities, we can send a team same-day or next-day, and urgent slots are often available.",
+      "We’re one of the fastest cleaning companies in our area. In most cities, we can send a team same-day or next-day, and urgent slots are often available.",
   },
   {
     question: "Is carpet or upholstery cleaning included?",
@@ -46,7 +46,7 @@ const faqs: FAQItem[] = [
   {
     question: "Is the quality the same in every city?",
     answer:
-      "Absolutely. All Shine Blue cleaners follow the same agency-approved checklist, and every job is delivered to the same high standard — no matter the location.",
+      "Absolutely. All Starlimp cleaners follow the same agency-approved checklist, and every job is delivered to the same high standard — no matter the location.",
   },
   {
     question: "Are your cleaners insured and vetted?",

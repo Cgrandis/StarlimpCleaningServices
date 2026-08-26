@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import QuoteModal from "@/app/components/QuoteModal";
 import {
   Sparkles,
   ShieldCheck,
@@ -17,7 +18,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ArrowLeft,
-  ArrowRight,
 } from "lucide-react";
 
 interface FAQItem {
@@ -112,12 +112,14 @@ const propertyTypes = [
 
 export default function DeepCleaningPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
   };
 
   return (
+    <>
     <main className="min-h-screen bg-slate-50 text-slate-800 font-sans pb-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
       
@@ -148,14 +150,14 @@ export default function DeepCleaningPage() {
               An intensive, top-to-bottom service designed to tackle built-up grime, heavy limescale, and critical detail areas standard cleaning misses.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-              <Link
-                href="/#contact"
-                className="min-h-[48px] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 active:scale-[0.98] text-white font-bold text-base px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
-              >
-                <span>Get a Fixed Quote</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(true)}
+                  className="min-h-[48px] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 active:scale-[0.98] text-white font-bold text-base px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center text-center cursor-pointer"
+                >
+                  Request a Custom Quote →
+                </button>
               <span className="inline-flex items-center justify-center gap-2 text-xs font-semibold text-slate-500 bg-slate-50 border border-slate-200/80 px-4 py-3 rounded-xl">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 Equipment & Materials Included
@@ -399,5 +401,7 @@ export default function DeepCleaningPage() {
         </section>
       </div>
     </main>
+    <QuoteModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+    </>
   );
 }

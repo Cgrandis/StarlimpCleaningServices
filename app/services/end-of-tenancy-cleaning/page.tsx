@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import QuoteModal from "@/app/components/QuoteModal";
 
 interface FAQItem {
   question: string;
@@ -38,12 +39,14 @@ const faqs: FAQItem[] = [
 
 export default function EndOfTenancyCleaningPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
   };
 
   return (
+    <>
     <main className="min-h-screen bg-slate-50 text-slate-800 font-sans pb-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
       
@@ -89,13 +92,14 @@ export default function EndOfTenancyCleaningPage() {
                 </span>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Link
-                  href="/#quote"
-                  className="min-h-[48px] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 active:scale-[0.98] text-white font-bold text-base px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center text-center"
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(true)}
+                  className="min-h-[48px] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 active:scale-[0.98] text-white font-bold text-base px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center text-center cursor-pointer"
                 >
-                  Book This Service →
-                </Link>
+                  Request a Custom Quote →
+                </button>
               </div>
             </div>
           </div>
@@ -283,5 +287,7 @@ export default function EndOfTenancyCleaningPage() {
         </section>
       </div>
     </main>
+    <QuoteModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+    </>
   );
 }

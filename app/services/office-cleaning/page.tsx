@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import QuoteModal from "@/app/components/QuoteModal";
 import {
   Clock,
   ShieldCheck,
@@ -10,7 +11,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ArrowLeft,
-  ArrowRight,
   Briefcase,
   HardHat,
   Sparkle,
@@ -79,12 +79,14 @@ const commercialServices = [
 
 export default function OfficeCleaningPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
   };
 
   return (
+    <>
     <main className="min-h-screen bg-slate-50 text-slate-800 font-sans pb-20">
        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">  
         <Link
@@ -118,14 +120,15 @@ export default function OfficeCleaningPage() {
               Whether you need a deep clean, after-builders cleaning, or a pre-opening refresh, our teams deliver consistent, high-quality results with minimal disruption. We work around your schedule — including evenings and weekends — so your business is always ready.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-              <a
-                href="#quote"
-                className="min-h-[48px] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 active:scale-[0.98] text-white font-bold text-base px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-center"
-              >
-                <span>Request a Site Quote</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(true)}
+                  className="min-h-[48px] bg-blue-600 hover:bg-blue-700 active:bg-blue-800 active:scale-[0.98] text-white font-bold text-base px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center text-center cursor-pointer"
+                >
+                  Request a Custom Quote →
+                </button>
+
               <span className="inline-flex items-center justify-center gap-2 text-xs font-semibold text-slate-500 bg-slate-50 border border-slate-200/80 px-4 py-3 rounded-xl">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 Out-of-Hours Availability
@@ -237,5 +240,7 @@ export default function OfficeCleaningPage() {
         </section>
       </div>
     </main>
+        <QuoteModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+        </>
   );
 }
