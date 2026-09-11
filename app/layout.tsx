@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import LocalBusinessSchema from "@/app/components/LocalBusinessSchema";
@@ -34,7 +35,8 @@ export default function RootLayout({
         <LocalBusinessSchema />
         <Navbar />
         <div className="flex-1">{children}</div>
-        <Footer />        
+        <Footer />
+        <Analytics />
       </body>
     </html>
   );
