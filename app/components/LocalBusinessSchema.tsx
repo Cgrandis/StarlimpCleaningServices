@@ -1,13 +1,24 @@
+import { siteConfig } from "@/config/site";
+
+const services = [
+  "End of Tenancy Cleaning",
+  "After Builders Cleaning",
+  "Deep Cleaning",
+  "Carpet Cleaning",
+  "Office & Commercial Cleaning",
+  "Move In / Move Out Cleaning",
+];
+
 export default function LocalBusinessSchema() {
   const schemaData = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    //"@id": "https://starlimp.co.uk/#organization", // Replace with your actual domain
-    "name": "Starlimp Cleaning Services",
-    "image": "https://starlimp.co.uk/starlimp_name_1.1.png",
-    "logo": "https://starlimp.co.uk/starlimp_name_1.1.png",
-    "url": "https://starlimp.co.uk",
-    "telephone": "+447344979040",
+    "@id": `${siteConfig.url}/#organization`,
+    "name": siteConfig.name,
+    "image": `${siteConfig.url}/starlimp_name_1.1.png`,
+    "logo": `${siteConfig.url}/starlimp_name_1.1.png`,
+    "url": siteConfig.url,
+    "telephone": `+${siteConfig.contact.whatsappNumber}`,
     "priceRange": "££",
     "description": "Family-run cleaning business based in Peterborough providing fast, reliable, and professional domestic and commercial cleaning services across East England.",
     "address": {
@@ -22,73 +33,25 @@ export default function LocalBusinessSchema() {
       "longitude": -0.2427
     },
     "areaServed": [
-      {
-        "@type": "City",
-        "name": "Peterborough"
-      },
-      {
-        "@type": "AdministrativeArea",
-        "name": "Cambridgeshire"
-      },
-      {
-        "@type": "AdministrativeArea",
-        "name": "East of England"
-      }
+      { "@type": "City", "name": "Peterborough" },
+      { "@type": "AdministrativeArea", "name": "Cambridgeshire" },
+      { "@type": "AdministrativeArea", "name": "East of England" }
     ],
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday"
-        ],
-        "opens": "09:00",
-        "closes": "18:00"
+        "dayOfWeek": siteConfig.hours.days,
+        "opens": siteConfig.hours.opens,
+        "closes": siteConfig.hours.closes
       }
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Cleaning Services",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "House & Apartment Cleaning"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Deep Cleaning"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "End of Tenancy Cleaning"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Office & Business Cleaning"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Move-in & Move-out Cleaning"
-          }
-        }
-      ]
+      "itemListElement": services.map((name) => ({
+        "@type": "Offer",
+        "itemOffered": { "@type": "Service", "name": name }
+      }))
     }
   };
 

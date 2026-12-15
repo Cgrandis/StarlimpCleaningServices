@@ -73,7 +73,7 @@ export default function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
             How would you like to connect?
           </h3>
           <p className="text-sm text-slate-500">
-            Choose an option below to get an instant price estimate.
+            Tell us the service, property size and preferred date, and we&apos;ll send your price.
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export default function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
 
         <div className="flex items-center justify-center gap-2 pt-2 border-t border-slate-100 text-xs font-semibold text-slate-500">
           <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          <span>No-obligation quotes • Available 7 days a week</span>
+          <span>No-obligation quotes • {siteConfig.hours.short}</span>
         </div>
       </div>
     </div>

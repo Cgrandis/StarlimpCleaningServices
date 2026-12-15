@@ -1,5 +1,18 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/app/components/Hero";
+import HowItWorks from "@/app/components/HowItWorks";
+import HomeFaq from "@/app/components/HomeFaq";
+import FinalCta from "@/app/components/FinalCta";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Cleaning Services in Peterborough & East England | Starlimp",
+  },
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
   const services = [
@@ -121,6 +134,10 @@ export default function Home() {
         </div>
 
       </section>
+
+      <HowItWorks />
+      <HomeFaq />
+      <FinalCta />
     </main>
   );
 }

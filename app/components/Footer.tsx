@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 export default function Footer() {
   return (
@@ -13,7 +14,23 @@ export default function Footer() {
               Peterborough Based serving East England area
             </p>
             <p className="text-sm text-slate-400">
-              <span className="font-semibold text-slate-200">Hours:</span> Mon - Fri: 09:00am - 06:00pm
+              <span className="font-semibold text-slate-200">Hours:</span> {siteConfig.hours.display}
+            </p>
+            <p className="text-sm text-slate-400">
+              <span className="font-semibold text-slate-200">Phone:</span>{" "}
+              <a href={siteConfig.contact.phoneHref} className="hover:text-white transition">
+                {siteConfig.contact.phoneDisplay}
+              </a>
+            </p>
+            <p className="text-sm">
+              <a
+                href={siteConfig.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block py-1.5 font-semibold text-emerald-400 hover:text-emerald-300 transition"
+              >
+                Chat with us on WhatsApp →
+              </a>
             </p>
           </div>
 
@@ -23,7 +40,7 @@ export default function Footer() {
             </h4>
             <ul className="space-y-1 text-sm">
               <li>
-                <Link href="/services/end-of-tenancy" className="inline-block py-1.5 hover:text-white active:text-blue-400 transition">
+                <Link href="/services/end-of-tenancy-cleaning"className="inline-block py-1.5 hover:text-white active:text-blue-400 transition">
                   End of Tenancy Cleaning
                 </Link>
               </li>
