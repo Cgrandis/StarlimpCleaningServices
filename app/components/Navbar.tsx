@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Phone } from "lucide-react";
 import QuoteModal from "@/app/components/QuoteModal";
+import ContactLink from "@/app/components/ContactLink";
 import { siteConfig } from "@/config/site";
 
 export default function Navbar() {
@@ -43,13 +44,14 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <a
-              href={siteConfig.contact.phoneHref}
+            <ContactLink
+              method="phone"
+              location="navbar"
               className="hidden md:flex items-center gap-1.5 min-h-[44px] px-2 text-sm font-bold text-slate-800 hover:text-blue-600 transition"
             >
               <Phone className="w-4 h-4 text-blue-600" />
               {siteConfig.contact.phoneDisplay}
-            </a>
+            </ContactLink>
             <button
               onClick={() => setIsModalOpen(true)}
               aria-haspopup="dialog"

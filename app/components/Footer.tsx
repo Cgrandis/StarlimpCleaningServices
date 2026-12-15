@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import ContactLink from "@/app/components/ContactLink";
+import CookieSettingsButton from "@/app/components/CookieSettingsButton";
 
 export default function Footer() {
   return (
@@ -18,19 +20,18 @@ export default function Footer() {
             </p>
             <p className="text-sm text-slate-400">
               <span className="font-semibold text-slate-200">Phone:</span>{" "}
-              <a href={siteConfig.contact.phoneHref} className="hover:text-white transition">
+              <ContactLink method="phone" location="footer" className="hover:text-white transition">
                 {siteConfig.contact.phoneDisplay}
-              </a>
+              </ContactLink>
             </p>
             <p className="text-sm">
-              <a
-                href={siteConfig.contact.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <ContactLink
+                method="whatsapp"
+                location="footer"
                 className="inline-block py-1.5 font-semibold text-emerald-400 hover:text-emerald-300 transition"
               >
                 Chat with us on WhatsApp →
-              </a>
+              </ContactLink>
             </p>
           </div>
 
@@ -97,6 +98,11 @@ export default function Footer() {
                   Areas We Cover
                 </Link>
               </li>
+              {siteConfig.analytics.gtmId && (
+                <li>
+                  <CookieSettingsButton className="inline-block py-1.5 hover:text-white active:text-blue-400 transition cursor-pointer" />
+                </li>
+              )}
             </ul>
           </div>
         </div>

@@ -11,6 +11,10 @@ export const siteConfig = {
     opens: "09:00",
     closes: "18:00",
   },
+  analytics: {
+    // Google Tag Manager container ID (e.g. GTM-XXXXXXX). Nothing loads while empty.
+    gtmId: process.env.NEXT_PUBLIC_GTM_ID || "",
+  },
   contact: {
     phoneDisplay: phoneNumber.replace(/^(\d{5})(\d{6})$/, "$1 $2"),
     phoneHref: `tel:${phoneNumber}`,

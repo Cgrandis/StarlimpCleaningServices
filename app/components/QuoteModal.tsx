@@ -3,6 +3,8 @@
 import { useEffect, useCallback } from "react";
 import { Phone, MessageCircle, X, ArrowRight, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import ContactLink from "@/app/components/ContactLink";
+import { trackQuoteModalOpen } from "@/app/lib/analytics";
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -30,19 +32,9 @@ export default function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
     };
   }, [isOpen, closeModal]);
 
-  const trackConversion = (channel: "whatsapp" | "phone") => {
-    if (typeof window !== "undefined" && (window as unknown as Record<string, unknown>).gtag) {
-      ((window as unknown as Record<string, unknown>).gtag as (
-        command: string,
-        eventName: string,
-        parameters: Record<string, string>,
-      ) => void)("event", "generate_lead", {
-        event_category: "Contact Modal",
-        event_label: channel,
-      });
-    }
-    closeModal();
-  };
+  useEffect(() => {
+    if (isOpen) trackQuoteModalOpen();
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -78,11 +70,10 @@ export default function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
         </div>
 
         <div className="space-y-3">            
-          <a
-            href={siteConfig.contact.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackConversion("whatsapp")}
+          <ContactLink
+            method="whatsapp"
+            location="quote_modal"
+            onClick={closeModal}
             className="flex items-center justify-between bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200/80 p-4 rounded-2xl transition group"
           >
             <div className="flex items-center gap-3.5">
@@ -97,11 +88,12 @@ export default function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
               </div>
             </div>
             <ArrowRight className="w-4 h-4 text-emerald-600 group-hover:translate-x-1 transition-transform" />
-          </a>
+          </ContactLink>
 
-          <a
-            href={siteConfig.contact.phoneHref}
-            onClick={() => trackConversion("phone")}
+          <ContactLink
+            method="phone"
+            location="quote_modal"
+            onClick={closeModal}
             className="flex items-center justify-between bg-blue-50 hover:bg-blue-100/80 border border-blue-200/80 p-4 rounded-2xl transition group"
           >
             <div className="flex items-center gap-3.5">
@@ -116,7 +108,7 @@ export default function QuoteModal({ isOpen, onClose }: QuoteModalProps) {
               </div>
             </div>
             <ArrowRight className="w-4 h-4 text-emerald-600 group-hover:translate-x-1 transition-transform" />
-          </a>
+          </ContactLink>
         </div>
 
         <div className="flex items-center justify-center gap-2 pt-2 border-t border-slate-100 text-xs font-semibold text-slate-500">

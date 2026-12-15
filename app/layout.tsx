@@ -4,6 +4,9 @@ import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import LocalBusinessSchema from "@/app/components/LocalBusinessSchema";
 import MobileContactBar from "@/app/components/MobileContactBar";
+import Analytics from "@/app/components/Analytics";
+import AttributionCapture from "@/app/components/AttributionCapture";
+import CookieBanner from "@/app/components/CookieBanner";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -56,11 +59,14 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-800 pb-[calc(64px+env(safe-area-inset-bottom))] md:pb-0">
+        <Analytics />
+        <AttributionCapture />
         <LocalBusinessSchema />
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />
         <MobileContactBar />
+        {siteConfig.analytics.gtmId && <CookieBanner />}
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
 import { Phone } from "lucide-react";
 import QuoteButton from "@/app/components/QuoteButton";
+import ContactLink from "@/app/components/ContactLink";
 import { siteConfig } from "@/config/site";
 
 export default function FinalCta() {
@@ -16,13 +17,14 @@ export default function FinalCta() {
           <QuoteButton className="min-h-[48px] bg-white text-blue-700 hover:bg-blue-50 active:scale-[0.98] font-bold text-base px-8 py-3.5 rounded-xl shadow-md transition-all cursor-pointer">
             Get an Instant Quote →
           </QuoteButton>
-          <a
-            href={siteConfig.contact.phoneHref}
+          <ContactLink
+            method="phone"
+            location="final_cta"
             className="min-h-[48px] flex items-center justify-center gap-2 border border-white/60 hover:bg-white/10 font-semibold text-base px-6 py-3.5 rounded-xl transition-all"
           >
             <Phone className="w-4 h-4" />
             {siteConfig.contact.phoneDisplay}
-          </a>
+          </ContactLink>
         </div>
       </div>
     </section>
