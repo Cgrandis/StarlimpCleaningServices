@@ -97,7 +97,7 @@ export default function MoveInMoveOutCleaningPage() {
               Moving house is stressful — cleaning shouldn’t be. Dust, stains, and old odours can make a bad impression when leaving — or spoil the feeling of a fresh start when arriving.
             </p>
             <p className="text-base text-slate-600 mb-8 leading-relaxed">
-              Our specialist moving-home cleaners use professional-grade equipment and eco-friendly products to deep-clean every corner: kitchens, bathrooms, floors, and inside appliances. Whether you’re moving out or moving in, CMH Cleaning guarantees your property will be left spotless, hygienic and inspection-ready.
+              Our specialist moving-home cleaners use professional-grade equipment and eco-friendly products to deep-clean every corner: kitchens, bathrooms, floors, and inside appliances. Whether you’re moving out or moving in, Starlimp guarantees your property will be left spotless, hygienic and inspection-ready.
             </p>
             <div className="flex flex-wrap items-center gap-6">
               <a

@@ -9,7 +9,7 @@ const termsSections = [
     content: (
       <div className="space-y-3 text-slate-600 text-sm leading-relaxed">
         <p>
-          These Terms & Conditions apply to all services provided by CMH Cleaning Services Ltd (operating as Shine Blue Cleaning Services Ltd). By booking a service with us, you confirm acceptance of these Terms.
+          These Terms & Conditions apply to all services provided by Starlimp Cleaning Services. By booking a service with us, you confirm acceptance of these Terms.
         </p>
         <p>
           Nothing in these Terms affects your statutory rights under UK consumer law.
@@ -131,7 +131,7 @@ const termsSections = [
         <div>
           <h3 className="font-bold text-slate-900 text-sm mb-1">4.3 Overdue Invoices</h3>
           <p className="text-slate-600 text-sm leading-relaxed">
-            For commercial and account clients, Shine Blue Cleaning reserves the right to recover reasonable interest and administrative costs on overdue invoices where legally permitted.
+            For commercial and account clients, Starlimp Cleaning Services reserves the right to recover reasonable interest and administrative costs on overdue invoices where legally permitted.
           </p>
         </div>
       </div>
@@ -217,7 +217,7 @@ const termsSections = [
           Any damage claim should be reported within 48 hours of the service, with supporting photos or evidence, so we can investigate quickly and fairly.
         </p>
         <p className="text-slate-600 text-sm leading-relaxed">
-          Shine Blue Cleaning is not liable for pre-existing damage, normal wear and tear, faulty fixtures, poor or aged paintwork, or items that were not securely fitted. Our liability is limited to the value of the cleaning service provided.
+          Starlimp Cleaning Services is not liable for pre-existing damage, normal wear and tear, faulty fixtures, poor or aged paintwork, or items that were not securely fitted. Our liability is limited to the value of the cleaning service provided.
         </p>
       </div>
     ),
@@ -245,7 +245,7 @@ export default function TermsAndConditionsPage() {
                 Terms & Conditions
               </h1>
               <p className="text-slate-600 text-base leading-relaxed max-w-2xl">
-                Clear, transparent terms designed to protect both our clients and Shine Blue Cleaning Services Ltd — ensuring full clarity before you book.
+                Clear, transparent terms designed to protect both our clients and Starlimp Cleaning Services — ensuring full clarity before you book.
               </p>
             </div>
             <span className="text-xs font-medium text-slate-500 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg shrink-0">
@@ -272,10 +272,10 @@ export default function TermsAndConditionsPage() {
         <div className="mt-8 bg-slate-900 text-white p-8 rounded-2xl border border-slate-800 text-center shadow-lg">
           <h3 className="text-lg font-bold mb-2">Final Notes</h3>
           <p className="text-slate-400 text-sm leading-relaxed max-w-2xl mx-auto mb-4">
-            Shine Blue Cleaning may update these Terms & Conditions periodically. The current version will always be published on this page.
+            Starlimp Cleaning Services may update these Terms & Conditions periodically. The current version will always be published on this page.
           </p>
           <p className="text-blue-400 text-sm font-semibold">
-            Shine Blue Cleaning — Premium Cleaning Standards across East England.
+            Starlimp Cleaning Services — Premium Cleaning Standards across East England.
           </p>
         </div>
       </div>

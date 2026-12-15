@@ -27,7 +27,7 @@ const faqs: FAQItem[] = [
   {
     question: "Do you offer a guarantee?",
     answer:
-      "Yes. When you book directly with CMH Cleaning, you’re covered by our 7-Day Satisfaction Guarantee — if something isn’t perfect, we’ll return free of charge.",
+      "Yes. When you book directly with Starlimp, you’re covered by our 7-Day Satisfaction Guarantee — if something isn’t perfect, we’ll return free of charge.",
   },
   {
     question: "Do you also clean sofas, mattresses and rugs?",
