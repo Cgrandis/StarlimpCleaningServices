@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AboutUsContent from "./AboutUsContent";
 
 export const metadata: Metadata = {
-  title: "About Us | Starlimp Cleaning Services",
+  title: "About Us",
   description: "Family-run cleaning business based in Peterborough providing fast, reliable, and professional cleaning services.",
 };
 

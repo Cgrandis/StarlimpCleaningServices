@@ -148,7 +148,7 @@ export default function AreasWeCoverPage() {
             </h1>
 
             <p className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed text-pretty">
-              Shine Blue Cleaning provides professional end of tenancy cleaning across East England, serving major cities, commuter towns, and hundreds of surrounding postcodes.
+              Starlimp Cleaning Services provides professional end of tenancy cleaning across East England, serving major cities, commuter towns, and hundreds of surrounding postcodes.
             </p>
 
             <p className="text-sm sm:text-base text-slate-500 leading-relaxed text-pretty">

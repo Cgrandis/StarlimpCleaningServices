@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
+import ContactLink from "@/app/components/ContactLink";
+import CookieSettingsButton from "@/app/components/CookieSettingsButton";
 
 export default function Footer() {
   return (
@@ -13,7 +16,22 @@ export default function Footer() {
               Peterborough Based serving East England area
             </p>
             <p className="text-sm text-slate-400">
-              <span className="font-semibold text-slate-200">Hours:</span> Mon - Fri: 09:00am - 06:00pm
+              <span className="font-semibold text-slate-200">Hours:</span> {siteConfig.hours.display}
+            </p>
+            <p className="text-sm text-slate-400">
+              <span className="font-semibold text-slate-200">Phone:</span>{" "}
+              <ContactLink method="phone" location="footer" className="hover:text-white transition">
+                {siteConfig.contact.phoneDisplay}
+              </ContactLink>
+            </p>
+            <p className="text-sm">
+              <ContactLink
+                method="whatsapp"
+                location="footer"
+                className="inline-block py-1.5 font-semibold text-emerald-400 hover:text-emerald-300 transition"
+              >
+                Chat with us on WhatsApp →
+              </ContactLink>
             </p>
           </div>
 
@@ -23,7 +41,7 @@ export default function Footer() {
             </h4>
             <ul className="space-y-1 text-sm">
               <li>
-                <Link href="/services/end-of-tenancy" className="inline-block py-1.5 hover:text-white active:text-blue-400 transition">
+                <Link href="/services/end-of-tenancy-cleaning"className="inline-block py-1.5 hover:text-white active:text-blue-400 transition">
                   End of Tenancy Cleaning
                 </Link>
               </li>
@@ -80,6 +98,11 @@ export default function Footer() {
                   Areas We Cover
                 </Link>
               </li>
+              {siteConfig.analytics.gtmId && (
+                <li>
+                  <CookieSettingsButton className="inline-block py-1.5 hover:text-white active:text-blue-400 transition cursor-pointer" />
+                </li>
+              )}
             </ul>
           </div>
         </div>

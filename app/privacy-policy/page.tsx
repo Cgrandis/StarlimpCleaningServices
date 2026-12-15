@@ -8,7 +8,7 @@ const privacySections = [
     title: "1. Introduction",
     content: (
       <p className="text-slate-600 text-sm leading-relaxed">
-        This Privacy Policy describes how Shine Blue Cleaning collects, uses, and protects your personal information. We are committed to protecting your privacy and complying with all applicable data protection laws.
+        This Privacy Policy describes how Starlimp Cleaning Services collects, uses, and protects your personal information. We are committed to protecting your privacy and complying with all applicable data protection laws.
       </p>
     ),
   },
@@ -108,7 +108,7 @@ export default function PrivacyPolicyPage() {
                 Privacy Policy
               </h1>
               <p className="text-slate-600 text-base leading-relaxed max-w-2xl">
-                Shine Blue Cleaning Privacy Policy
+                Starlimp Cleaning Services Privacy Policy
               </p>
             </div>
             <span className="text-xs font-semibold text-slate-400 bg-slate-50 border border-slate-200 px-3 py-1 rounded-md shrink-0 whitespace-nowrap">

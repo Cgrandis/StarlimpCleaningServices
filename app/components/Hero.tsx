@@ -25,7 +25,8 @@ export default function Hero() {
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.12] text-balance animate-slide-in-up">
                 Fast, Reliable & Professional{" "}
-                <span className="text-blue-600">Cleaning Services</span>
+                <span className="text-blue-600">Cleaning Services</span>{" "}
+                in Peterborough
               </h1>
 
               <p className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed text-pretty animate-slide-in-up-delayed">
@@ -71,7 +72,7 @@ export default function Hero() {
                 <div className="relative rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xl bg-white aspect-4/3">
                   <Image
                     src="/Gemini_Generated_Image_x9xg8bx9xg8bx9xg.jpeg"
-                    alt="Shine Blue Cleaning Professional Services"
+                    alt="Starlimp professional cleaner deep cleaning a kitchen"
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
                     priority
@@ -81,10 +82,10 @@ export default function Hero() {
                   <div className="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-slate-200/80 shadow-xl flex items-center justify-between">
                     <div>
                       <p className="text-sm font-bold text-slate-900">7-Day Re-Clean Guarantee</p>
-                      <p className="text-xs text-slate-500">100% Deposit back guaranteed</p>
+                      <p className="text-xs text-slate-500">Missed something? We come back and put it right.</p>
                     </div>
                     <span className="bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1.5 rounded-full">
-                      Approved
+                      Included
                     </span>
                   </div>
                 </div>
